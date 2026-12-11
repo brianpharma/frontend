@@ -119,7 +119,18 @@ jobs:
           curl -s -o /dev/null -w "HTTP Status: %{http_code}\n" \
             -H "Authorization: Bearer $SONAR_TOKEN" \
             "https://api.sonarcloud.io/analysis/jres?os=linux&arch=x86_64"
-            
+
+      - name: Debug SONAR_TOKEN format
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          printf '%s' "$SONAR_TOKEN" | wc -c
+          printf '%s' "$SONAR_TOKEN" | od -An -tx1 | head -n 1 | awk '{print "First byte:", $1, "Last byte:", $NF}'
+          CLEAN_TOKEN=$(printf '%s' "$SONAR_TOKEN" | tr -d '[:space:]')
+          curl -s -o /dev/null -w "Sanitized HTTP Status: %{http_code}\n" \
+            -H "Authorization: Bearer $CLEAN_TOKEN" \
+            "https://sonarcloud.io" 
+
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v6
         env:
