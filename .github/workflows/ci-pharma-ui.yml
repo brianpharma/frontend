@@ -106,9 +106,9 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_V2 }}
         run: |
-          echo "Token length: ${#SONAR_TOKEN_V2}"
-          if [ -z "$SONAR_TOKEN_V2" ]; then
-            echo "SONAR_TOKEN_V2 is empty!"
+          echo "Token length: ${#SONAR_TOKEN}"
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "SONAR_TOKEN is empty!"
             exit 1
           fi
 
