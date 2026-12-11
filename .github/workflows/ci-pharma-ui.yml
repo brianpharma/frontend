@@ -103,7 +103,7 @@ jobs:
           test -n "$SONAR_KEY" || { echo "Error: SONAR_PROJECT_KEY_FRONTEND is empty"; exit 1; }
 
       - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
