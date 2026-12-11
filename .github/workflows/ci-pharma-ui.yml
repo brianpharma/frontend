@@ -92,8 +92,18 @@ jobs:
           name: coverage-report
           path: coverage/
 
+      - name: Verify Sonar config
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_ORG: ${{ vars.SONAR_ORG }}
+          SONAR_KEY: ${{ vars.SONAR_PROJECT_KEY_FRONTEND }}
+        run: |
+          test -n "$SONAR_TOKEN" || { echo "Error: SONAR_TOKEN is empty"; exit 1; }
+          test -n "$SONAR_ORG" || { echo "Error: SONAR_ORG is empty"; exit 1; }
+          test -n "$SONAR_KEY" || { echo "Error: SONAR_PROJECT_KEY_FRONTEND is empty"; exit 1; }
+
       - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@v3
+        uses: SonarSource/sonarqube-scan-action@v5
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
@@ -104,6 +114,7 @@ jobs:
             -Dsonar.tests=src
             -Dsonar.test.inclusions=**/*.test.js,**/*.test.jsx
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+
 
       - name: npm audit (HIGH/CRITICAL — fail)
         run: npm audit --audit-level=high
