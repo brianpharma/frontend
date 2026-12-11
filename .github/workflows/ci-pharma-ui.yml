@@ -145,6 +145,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_V2 }}
         with:
           args: >
+            -Dsonar.scanner.skipJreProvisioning=true
             -Dsonar.organization=${{ vars.SONAR_ORG }}
             -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY_FRONTEND }}
             -Dsonar.sources=src
