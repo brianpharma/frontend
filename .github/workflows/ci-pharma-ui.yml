@@ -131,6 +131,14 @@ jobs:
             -H "Authorization: Bearer $CLEAN_TOKEN" \
             "https://sonarcloud.io" 
 
+      - name: Verify SONAR_TOKEN byte & API access
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          printf '%s' "$SONAR_TOKEN" | od -An -tx1 | head -n 1 | awk '{print "First:", $1, "Last:", $NF}'
+          curl -i -H "Authorization: Bearer $SONAR_TOKEN" \
+            "https://sonarcloud.io"
+
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v6
         env:
