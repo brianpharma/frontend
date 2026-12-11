@@ -143,9 +143,9 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@v8
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_V2 }}
+          SONAR_HOST_URL: https://sonarqube.us
         with:
           args: >
-            -Dsonar.scanner.skipJreProvisioning=true
             -Dsonar.organization=${{ vars.SONAR_ORG }}
             -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY_FRONTEND }}
             -Dsonar.sources=src
